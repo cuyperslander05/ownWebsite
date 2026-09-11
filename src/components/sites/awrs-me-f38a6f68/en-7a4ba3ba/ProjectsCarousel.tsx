@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Eye, LayoutGrid, Lock } from "lucide-react";
 
 import { PROJECTS, type Project } from "@/lib/projects";
@@ -19,11 +20,13 @@ function ProjectCard({
   description,
   logo,
   shots,
+  shot,
   tags,
   cardBg,
   index,
+  slug,
 }: ProjectCardProps) {
-  return (
+  const card = (
     <div className="group relative w-[350px] shrink-0 rounded-2xl overflow-hidden border border-[var(--awrs-border)] bg-[var(--awrs-card)]">
       <div
         className="awrs-rotate-border-ring pointer-events-none absolute inset-0 z-30 rounded-2xl p-px opacity-0 transition-opacity duration-500 [mask:linear-gradient(#000,#000)_content-box_exclude,_linear-gradient(#000,#000)] group-hover:opacity-100"
@@ -63,12 +66,19 @@ function ProjectCard({
       </div>
 
       <div
-        className="relative mt-4 aspect-[4/3] overflow-hidden"
+        className={`relative mt-4 overflow-hidden ${shot ? "aspect-video" : "aspect-[4/3]"}`}
         style={{ background: cardBg }}
       >
         <div className="pointer-events-none absolute inset-0 bg-white/5" aria-hidden="true" />
         <div className="awrs-image-shimmer pointer-events-none absolute inset-0" aria-hidden="true" />
-        {shots ? (
+        {shot ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={shot}
+            className="absolute inset-0 h-full w-full object-cover"
+            alt={`${title} app screenshot`}
+          />
+        ) : shots ? (
           <div className="absolute inset-0 flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -126,6 +136,14 @@ function ProjectCard({
         ))}
       </div>
     </div>
+  );
+
+  if (!slug) return card;
+
+  return (
+    <Link href={`/projects/${slug}`} className="block" aria-label={`View ${title} case study`}>
+      {card}
+    </Link>
   );
 }
 

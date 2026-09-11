@@ -92,6 +92,7 @@ export function pageOpenGraph({
 /** Every indexable route, in sitemap order. Keep in sync with the app router. */
 export const ROUTES = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
+  { path: "/projects/invisible-buttons", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ] as const;

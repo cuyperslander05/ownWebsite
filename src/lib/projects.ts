@@ -20,11 +20,16 @@ export interface Project {
   description: string;
   /** Omit for closed-source work with nothing to show. */
   logo?: string;
+  /** Three-screenshot collage on the card. Mutually exclusive with `shot`. */
   shots?: [string, string, string];
+  /** Single full-bleed screenshot on the card, for projects with only one shot worth showing. */
+  shot?: string;
   tags: string[];
   cardBg: string;
   /** Renders the locked panel and a "Closed source" note instead of screenshots. */
   closedSource?: boolean;
+  /** Slug of a `/projects/<slug>` deep-dive page. Makes the card a link when set. */
+  slug?: string;
 }
 
 export const IMG = "/sites/awrs-me-f38a6f68/en-7a4ba3ba/images/projects";
@@ -39,6 +44,17 @@ export const PROJECTS: Project[] = [
     shots: [`${IMG}/crate/shot1.png`, `${IMG}/crate/shot2.png`, `${IMG}/crate/shot3.png`],
     tags: ["React", "Socket.io", "PostgreSQL", "Spotify API"],
     cardBg: "linear-gradient(135deg, #241c17, #c26e53)",
+  },
+  {
+    title: "InvisibleButtons",
+    category: "DESKTOP APP",
+    description:
+      "Turn a desk into a pair of invisible buttons: a single-microphone acoustic tap detector that tells left taps from right by timbre, not position.",
+    logo: `${IMG}/invisible-buttons/logo.png`,
+    shot: `${IMG}/invisible-buttons/shot1.png`,
+    tags: ["Python", "Electron", "scikit-learn", "librosa"],
+    cardBg: "linear-gradient(135deg, #0a0e17, #1c4b8f)",
+    slug: "invisible-buttons",
   },
   {
     title: "School Monitoring Tool",
