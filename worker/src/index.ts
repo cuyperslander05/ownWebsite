@@ -51,7 +51,7 @@ const LIMITS = {
  * that says "ask him".
  */
 const PROFILE = `
-Name: Lander Cuypers. Born 3 September 2005. Lives in Belgium.
+Name: Lander Cuypers. Lives in Belgium.
 Role: Full-Stack Developer.
 Contact: landercuypersdev@gmail.com
 GitHub: https://github.com/cuyperslander05

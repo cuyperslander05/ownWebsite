@@ -140,7 +140,7 @@ function ExperienceEntry({ entry, index }: { entry: ExperienceItem; index: numbe
 export function Experience() {
   return (
     <section id="experience" className="py-20 md:py-28">
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6">
         <Reveal>
           <h2 className="text-4xl md:text-5xl font-black">Experience</h2>
           <div className="w-10 h-1 bg-[var(--awrs-primary)] rounded-full mt-4 mb-16" />
@@ -148,7 +148,7 @@ export function Experience() {
         {experience.length === 0 ? (
           <SectionEmpty>No roles listed yet.</SectionEmpty>
         ) : (
-          <div className="relative">
+          <div className="relative mx-auto max-w-4xl">
             <div className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-full bg-[var(--awrs-border)]" />
             <div className="flex flex-col gap-10 md:gap-20">
               {experience.map((entry, index) => (

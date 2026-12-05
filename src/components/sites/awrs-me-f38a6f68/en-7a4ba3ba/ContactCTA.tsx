@@ -59,7 +59,7 @@ export function ContactCTA() {
         className="awrs-cta-aurora-alt pointer-events-none absolute -bottom-1/4 -right-1/4 h-1/2 w-2/3 rounded-full bg-[var(--awrs-primary)] opacity-[0.04] blur-3xl"
         aria-hidden="true"
       />
-      <div className="relative max-w-4xl mx-auto px-6">
+      <div className="relative max-w-6xl mx-auto px-6">
         <Reveal>
           <h2 className="text-4xl md:text-5xl font-black">Ready to Connect?</h2>
           <p className="mt-2 text-lg text-[var(--awrs-text-secondary)]">
@@ -105,7 +105,7 @@ export function ContactCTA() {
             />
             <a
               href={`mailto:${SITE.email}`}
-              className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[var(--awrs-text)] px-6 py-3 font-semibold transition-colors hover:bg-[var(--awrs-text)] hover:text-white"
+              className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[var(--awrs-text)] px-6 py-3 font-semibold transition-colors hover:bg-[var(--awrs-text)] hover:text-[var(--awrs-bg)]"
             >
               <span
                 className="awrs-cta-shimmer-layer pointer-events-none absolute inset-0 rounded-full opacity-0 group-hover/btn:opacity-100"

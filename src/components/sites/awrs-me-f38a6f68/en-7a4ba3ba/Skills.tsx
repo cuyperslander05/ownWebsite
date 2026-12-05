@@ -27,6 +27,8 @@ interface Skill {
   name: string;
   Icon: IconType;
   color: string;
+  /** Lighter tint for dark mode, where some brand colours sink into the black. */
+  darkColor?: string;
   /** Shown when the tile is clicked. Plain, first person, no jargon dump. */
   description: string;
 }
@@ -57,6 +59,7 @@ const skills: Skill[] = [
     name: "C#",
     Icon: SiSharp,
     color: "#68217A",
+    darkColor: "#A179DC",
     description:
       "My main language for building desktop and backend applications on the .NET stack, mostly in a professional setting.",
   },
@@ -71,6 +74,7 @@ const skills: Skill[] = [
     name: ".NET",
     Icon: SiDotnet,
     color: "#512BD4",
+    darkColor: "#8B6CF0",
     description:
       "The framework I reach for when building C# applications, from small tools to full backend services.",
   },
@@ -113,6 +117,7 @@ const skills: Skill[] = [
     name: "Django",
     Icon: SiDjango,
     color: "#092E20",
+    darkColor: "#44B78B",
     description:
       "My go to for Python backends that need a database, an admin panel and structure, without reinventing all of it myself.",
   },
@@ -127,6 +132,7 @@ const skills: Skill[] = [
     name: "Ollama",
     Icon: SiOllama,
     color: "#1a1a1a",
+    darkColor: "#f0f0f0",
     description:
       "Lets me run language models locally for experiments and side projects, without sending everything to an external API.",
   },
@@ -141,7 +147,7 @@ interface SkillItemProps {
 }
 
 function SkillItem({ skill, index, visible, expanded, onToggle }: SkillItemProps) {
-  const { Icon, name, color, description } = skill;
+  const { Icon, name, color, darkColor, description } = skill;
   const panelId = `skill-desc-${name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
 
   return (
@@ -156,7 +162,18 @@ function SkillItem({ skill, index, visible, expanded, onToggle }: SkillItemProps
       style={{ transitionDelay: `${Math.min(index * 35, 700)}ms` }}
     >
       <div className="flex flex-col items-center gap-3">
-        <Icon size={28} style={{ color }} />
+        <Icon
+          size={28}
+          // The name is written right below, so the logo is decorative.
+          aria-hidden="true"
+          className="text-[var(--skill-color)] dark:text-[var(--skill-color-dark)]"
+          style={
+            {
+              "--skill-color": color,
+              "--skill-color-dark": darkColor ?? color,
+            } as React.CSSProperties
+          }
+        />
         <span className="text-xs font-semibold text-[var(--awrs-text-secondary)] tracking-wide">
           {name}
         </span>
