@@ -63,7 +63,7 @@ export default function InvisibleButtonsPage() {
         intro="A Windows friendly, single microphone acoustic tap detector. Tap the desk to the left of the mic and it presses one key, tap to the right and it presses another. Everything runs locally, wrapped in an Electron desktop app on top of a Python audio engine."
       >
         <Shot
-          src={`${SHOT}/shot1.png`}
+          src={`${SHOT}/shot1.webp`}
           alt="InvisibleButtons Tap Zones screen, showing left and right zone controls either side of a live microphone level display"
           caption="The Tap Zones screen, the one I use day to day: bind a key to each side and watch the live confidence."
         />
@@ -133,7 +133,7 @@ export default function InvisibleButtonsPage() {
         </p>
 
         <Shot
-          src={`${SHOT}/shot2.png`}
+          src={`${SHOT}/shot2.webp`}
           alt="InvisibleButtons Calibrate and Train screen, showing recorded tap samples and cross-validated model accuracy"
           caption="Calibrate and Train: record labelled taps, fit the classifier, and check the cross validated accuracy."
         />
@@ -173,7 +173,7 @@ export default function InvisibleButtonsPage() {
         </p>
 
         <Shot
-          src={`${SHOT}/shot3.png`}
+          src={`${SHOT}/shot3.webp`}
           alt="InvisibleButtons Sensor Calibration screen, showing a live oscilloscope, surface presets and detection gate sliders"
           caption="Sensor Calibration: a live oscilloscope, surface presets, detection gates, and a tap event log."
         />

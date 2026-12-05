@@ -50,8 +50,8 @@ export const PROJECTS: Project[] = [
     category: "DESKTOP APP",
     description:
       "Turn a desk into a pair of invisible buttons: a single-microphone acoustic tap detector that tells left taps from right by timbre, not position.",
-    logo: `${IMG}/invisible-buttons/logo.png`,
-    shot: `${IMG}/invisible-buttons/shot1.png`,
+    logo: `${IMG}/invisible-buttons/logo.webp`,
+    shot: `${IMG}/invisible-buttons/shot1.webp`,
     tags: ["Python", "Electron", "scikit-learn", "librosa"],
     cardBg: "linear-gradient(135deg, #0a0e17, #1c4b8f)",
     slug: "invisible-buttons",
