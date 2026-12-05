@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
     // Rewrites barrel imports (`react-icons/si`, `lucide-react`) into direct
     // per-icon imports, so a handful of icons no longer drags in the whole set.
     optimizePackageImports: ["react-icons", "react-icons/si", "lucide-react"],
+
+    // Puts the stylesheet inside the HTML instead of a separate file. On a
+    // slow phone that file was the last thing holding back the first paint:
+    // one fewer round trip before the hero name shows.
+    inlineCss: true,
   },
 };
 

@@ -178,7 +178,7 @@ function parseMessages(input: unknown): ChatMessage[] | null {
   return messages;
 }
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get("Origin");
     const cors = corsHeaders(origin, env);
@@ -263,3 +263,5 @@ export default {
     return json({ reply }, 200, cors);
   },
 };
+
+export default worker;
