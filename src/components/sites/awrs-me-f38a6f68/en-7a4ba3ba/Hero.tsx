@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { SITE } from "@/lib/site";
 
@@ -55,13 +55,6 @@ function MarqueeCopy({ items }: { items: string[] }) {
 export function Hero() {
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
   useEffect(() => {
     const h1 = h1Ref.current;
     if (!h1) return;
@@ -117,16 +110,14 @@ export function Hero() {
                 ref={(el) => {
                   charRefs.current[index] = el;
                 }}
-                className={isSpace ? "inline-block" : "awrs-hero-char inline-block"}
-                style={{
-                  opacity: mounted ? 1 : 0,
-                  filter: mounted ? "blur(0px)" : "blur(8px)",
-                  transform: mounted ? "translateY(0)" : "translateY(8px)",
-                  transitionProperty: "opacity, filter, transform",
-                  transitionDuration: "0.6s",
-                  transitionTimingFunction: "ease-out",
-                  transitionDelay: `${index * 40}ms`,
-                }}
+                className={
+                  isSpace
+                    ? "inline-block"
+                    : "awrs-hero-char awrs-hero-char-enter inline-block"
+                }
+                style={
+                  { "--awrs-enter-delay": `${index * 40}ms` } as React.CSSProperties
+                }
               >
                 {isSpace ? " " : char}
               </span>

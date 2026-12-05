@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     description:
       "A real-time social listening app: shared jam rooms, voted queues, and a sound profile computed from Spotify's own audio features.",
     logo: `${IMG}/crate/logo.svg`,
-    shots: [`${IMG}/crate/shot1.png`, `${IMG}/crate/shot2.png`, `${IMG}/crate/shot3.png`],
+    shots: [`${IMG}/crate/shot1.webp`, `${IMG}/crate/shot2.webp`, `${IMG}/crate/shot3.webp`],
     tags: ["React", "Socket.io", "PostgreSQL", "Spotify API"],
     cardBg: "linear-gradient(135deg, #241c17, #c26e53)",
   },

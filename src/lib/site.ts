@@ -37,7 +37,7 @@ export const SITE = {
 
 /** 1200x630 share card, served from the site's own asset folder. */
 export const OG_IMAGE = {
-  url: "/sites/awrs-me-f38a6f68/en-7a4ba3ba/images/og-image.png",
+  url: "/sites/awrs-me-f38a6f68/en-7a4ba3ba/images/og-image.jpg",
   width: 1200,
   height: 630,
   alt: "Lander Cuypers — Full-Stack Developer",

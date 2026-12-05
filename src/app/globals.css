@@ -257,6 +257,24 @@
   animation: awrs-hero-gradient-shift 6s ease-in-out infinite;
 }
 
+/* Hero entrance. A CSS animation starts with the first paint, so the name is
+   on screen before any JavaScript has loaded; it used to wait for hydration,
+   which pushed the page's largest paint back by seconds on a slow phone.
+   --awrs-enter-delay staggers the letters. */
+@keyframes awrs-hero-char-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+  }
+}
+
+.awrs-hero-char-enter {
+  animation:
+    awrs-hero-char-in 0.6s ease-out var(--awrs-enter-delay, 0ms) both,
+    awrs-hero-gradient-shift 6s ease-in-out infinite;
+}
+
 /* ---- Scroll reveal ----
    The hidden state lives here rather than in Tailwind classes so that one
    <noscript> rule (see the root layout) can reveal everything when JavaScript
@@ -315,6 +333,7 @@
   .awrs-nav-glow-beam,
   .awrs-nav-glow-core,
   .awrs-hero-char,
+  .awrs-hero-char-enter,
   .awrs-particle-alt,
   .awrs-greeting-glow::before,
   .awrs-greeting-glow::after {
